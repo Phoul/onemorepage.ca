@@ -1,5 +1,5 @@
 ---
-title: 'Beneath the Rio Cobre
+title: 'Beneath the Rio Cobre'
 description: "Fun novella, not usually a horror fan but sped through this and enjoyed it."
 pubDate: '2026-12-15'
 heroImage: '../../assets/covers/beneath-the-rio-cobre.jpg'

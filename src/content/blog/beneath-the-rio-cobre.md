@@ -23,4 +23,4 @@ This would be a great title for anyone looking to dip their toes into light horr
 
 The edition I had included some special pages for the first page of each chapter, they added some flavor to the book but also made it difficult to read those pages due to being black on lighter black.
 
-If you have any vision issues, I'd suggest the original printing or the digital version. The limited run from great lakes horror has these pages.
+> If you have any vision issues, I'd suggest the original printing or the digital version. The limited run from great lakes horror has these pages.

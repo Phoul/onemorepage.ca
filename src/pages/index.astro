@@ -1,25 +1,168 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import StarRating from '../components/StarRating.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const latest = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.hero {
+				padding: 2.5em 0 3em;
+				text-align: center;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.eyebrow {
+				margin: 0 0 0.75em;
+				font-size: 0.8em;
+				font-weight: 700;
+				letter-spacing: 0.15em;
+				text-transform: uppercase;
+				color: var(--accent);
+			}
+			.hero h1 {
+				margin: 0 0 0.35em;
+				font-size: clamp(2.5rem, 8vw, 3.75rem);
+				line-height: 1.05;
+				letter-spacing: -0.02em;
+			}
+			.tagline {
+				max-width: 30ch;
+				margin: 0 auto 1.75em;
+				font-size: 1.2em;
+				line-height: 1.5;
+				color: rgb(var(--gray));
+			}
+			.actions {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.75em;
+			}
+			.button {
+				padding: 0.6em 1.4em;
+				border: 2px solid var(--accent);
+				border-radius: 999px;
+				font-weight: 700;
+				text-decoration: none;
+				color: var(--accent);
+				transition: background 0.2s ease, color 0.2s ease;
+			}
+			.button:hover {
+				background: var(--accent);
+				color: white;
+			}
+			.button.primary {
+				background: var(--accent);
+				color: white;
+			}
+			.button.primary:hover {
+				background: var(--accent-dark);
+				border-color: var(--accent-dark);
+			}
+
+			.latest h2 {
+				margin: 2.5em 0 0.5em;
+				font-size: 0.8em;
+				letter-spacing: 0.15em;
+				text-transform: uppercase;
+				color: rgb(var(--gray));
+			}
+			.latest ul {
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+			.latest li a {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1em;
+				padding: 1em 0;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				text-decoration: none;
+				color: rgb(var(--black));
+			}
+			.post-title {
+				font-weight: 700;
+				transition: color 0.2s ease;
+			}
+			.latest li a:hover .post-title {
+				color: var(--accent);
+			}
+			.meta {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-end;
+				gap: 0.2em;
+				flex-shrink: 0;
+				font-size: 0.85em;
+				color: rgb(var(--gray));
+			}
+			.all {
+				display: inline-block;
+				margin-top: 1.25em;
+				font-weight: 700;
+				text-decoration: none;
+			}
+			@media (max-width: 720px) {
+				.latest li a {
+					flex-direction: column;
+					align-items: flex-start;
+					gap: 0.35em;
+				}
+				.meta {
+					flex-direction: row;
+					align-items: center;
+					gap: 0.75em;
+				}
+			}
+		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>📚 One More Page 📚</h1>
-			<p>
-				Honest reviews of the books I'm reading and other miscellaneous thoughts. 
-			</p>
-			<p>
-				<a href="/blog">Read the reviews</a> or find out <a href="/about">who's behind them</a>.
-			</p>
+			<section class="hero">
+				<p class="eyebrow">Book reviews</p>
+				<h1>One More Page</h1>
+				<p class="tagline">Honest takes on what I'm reading, and the occasional stray thought.</p>
+				<div class="actions">
+					<a class="button primary" href="/blog">Read the reviews</a>
+					<a class="button" href="/about">About me</a>
+				</div>
+			</section>
+
+			{latest.length > 0 && (
+				<section class="latest">
+					<h2>Latest reviews</h2>
+					<ul>
+						{latest.map((post) => (
+							<li>
+								<a href={`/blog/${post.id}/`}>
+									<span class="post-title">{post.data.title}</span>
+									<span class="meta">
+										{post.data.rating !== undefined && (
+											<StarRating rating={post.data.rating} />
+										)}
+										<FormattedDate date={post.data.pubDate} />
+									</span>
+								</a>
+							</li>
+						))}
+					</ul>
+					<a class="all" href="/blog">All reviews →</a>
+				</section>
+			)}
 		</main>
 		<Footer />
 	</body>

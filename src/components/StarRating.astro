@@ -1,0 +1,33 @@
+---
+interface Props {
+	rating: number;
+}
+const { rating } = Astro.props;
+const percent = (rating / 5) * 100;
+---
+
+<span class="stars" role="img" aria-label={`Rated ${rating} out of 5 stars`}>
+	<span class="empty" aria-hidden="true">★★★★★</span>
+	<span class="filled" aria-hidden="true" style={`width: ${percent}%`}>★★★★★</span>
+</span>
+
+<style>
+	.stars {
+		position: relative;
+		display: inline-block;
+		font-size: 1.25em;
+		line-height: 1;
+		letter-spacing: 0.1em;
+	}
+	.empty {
+		color: rgb(var(--gray-light));
+	}
+	.filled {
+		position: absolute;
+		top: 0;
+		left: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		color: #f5a623;
+	}
+</style>

@@ -13,8 +13,11 @@ heroImage: '../../assets/covers/beneath-the-rio-cobre.jpg'
 ---
 
 ## Review
+This was a mystery pull from Raven's End, a local horror / dark fantasy bookstore. All I knew going in, was that it had 4+ stars on Goodreads and the approximate length due to being able to hold the book.
 
-Fun novella, not usually a horror fan but sped through this and enjoyed it. I found the ending a bit predictable, but it didn't particularly detract from the story.
+Fun novella, not usually a horror fan but sped through this and enjoyed it. I found the ending a bit predictable, but it didn't detract from the story. The author did a good job making the reader uncomfortable, without going deep into territory that should bother the squeamish (like me).
+
+This would be a great title for anyone looking to dip their toes into light horror with folktale elements. 
 
 ## A note on the edition
 

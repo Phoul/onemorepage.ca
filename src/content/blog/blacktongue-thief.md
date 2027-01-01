@@ -7,7 +7,7 @@ heroImage: '../../assets/covers/blacktongue-thief.jpg'
 ---
 **Author:** Christopher Buehlman
 
-**Storygraph:** [View my review on Storygraph]()
+**Storygraph:** [View my review on Storygraph](https://app.thestorygraph.com/reviews/78e7a5c4-fa92-4451-8e6f-efa06e5ed4e6)
 
 ---
 
